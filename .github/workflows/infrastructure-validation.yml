@@ -1,0 +1,137 @@
+name: Infrastructure Validation (Ubuntu 24.04)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "infrastructure/**"
+      - ".github/workflows/infrastructure-validation.yml"
+  pull_request:
+    paths:
+      - "infrastructure/**"
+      - ".github/workflows/infrastructure-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-infrastructure:
+    name: Validate Docker, Caddy, WireGuard & Scripts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      # Safe dummy values ONLY — never real credentials or secrets.
+      DROIDDESK_DOMAIN: validation.invalid
+      TURN_USERNAME: dummy-turn-user
+      TURN_CREDENTIAL: dummy-turn-credential-not-secret
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install native validators (ShellCheck, Caddy)
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends shellcheck curl ca-certificates gpg
+          curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' \
+            | sudo gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+          curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' \
+            | sudo tee /etc/apt/sources.list.d/caddy-stable.list >/dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends caddy
+
+      - name: Verify validator versions
+        run: |
+          set -euo pipefail
+          bash --version | head -n 1
+          shellcheck --version | head -n 2
+          docker --version
+          docker compose version
+          caddy version
+
+      - name: Validate shell scripts (bash -n)
+        run: |
+          set -euo pipefail
+          for script in infrastructure/scripts/*.sh; do
+            echo "Checking syntax: ${script}"
+            bash -n "${script}"
+          done
+
+      - name: Lint shell scripts (ShellCheck)
+        run: |
+          set -euo pipefail
+          shellcheck -S warning infrastructure/scripts/*.sh
+
+      - name: Validate Docker Compose syntax & env substitution
+        run: |
+          set -euo pipefail
+          docker compose -f infrastructure/docker/docker-compose.yml config --quiet
+
+      - name: Assert Docker Compose security & topology invariants
+        run: |
+          set -euo pipefail
+          docker compose -f infrastructure/docker/docker-compose.yml config --format json | python3 - <<'PY'
+          import json, sys
+          cfg = json.load(sys.stdin)
+          services = cfg.get("services", {})
+          assert set(services.keys()) == {"droiddesk-api", "caddy", "coturn"}, f"Unexpected services: {services.keys()}"
+
+          api = services["droiddesk-api"]
+          assert api.get("healthcheck"), "droiddesk-api missing healthcheck"
+          assert not api.get("ports"), "droiddesk-api must NOT publish public host ports"
+          assert api.get("environment", {}).get("FileManagement__Mode") == "Relay", "Must enforce Relay mode"
+
+          caddy = services["caddy"]
+          dep = caddy.get("depends_on", {}).get("droiddesk-api", {})
+          assert dep.get("condition") == "service_healthy", "caddy must wait for service_healthy"
+          pub_ports = {int(p["published"]) for p in caddy.get("ports", [])}
+          assert pub_ports == {80, 443}, f"Unexpected Caddy published ports: {pub_ports}"
+
+          coturn_cmd = " ".join(services["coturn"].get("command", []))
+          for flag in ("--no-cli", "--no-multicast-peers", "--no-loopback-peers", "--min-port=49152", "--max-port=49252"):
+              assert flag in coturn_cmd, f"Coturn missing {flag}"
+
+          volumes = set(cfg.get("volumes", {}).keys())
+          assert {"droiddesk_data", "caddy_data", "caddy_config"}.issubset(volumes), f"Missing volumes: {volumes}"
+          print("PASS: Compose services, healthcheck, dependencies, volumes, and Coturn hardening verified.")
+          PY
+
+      - name: Validate Caddyfile natively
+        run: |
+          set -euo pipefail
+          caddy validate --config infrastructure/docker/Caddyfile --adapter caddyfile
+
+      - name: Validate WireGuard templates & key hygiene
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, re
+          templates = sorted(pathlib.Path("infrastructure/wireguard").glob("*.template"))
+          assert len(templates) >= 3, f"Expected >=3 WG templates, got {len(templates)}"
+
+          server_txt = pathlib.Path("infrastructure/wireguard/wg0.conf.template").read_text()
+          assert "Address = 10.66.0.1/24" in server_txt
+          assert "ListenPort = 51820" in server_txt
+          peer_ips = re.findall(r"AllowedIPs\s*=\s*(\S+)", server_txt)
+          assert len(peer_ips) == len(set(peer_ips)), f"Duplicate server peer IPs: {peer_ips}"
+          for ip in peer_ips:
+              assert re.match(r"^10\.66\.0\.\d+/32$", ip), f"Invalid server AllowedIPs: {ip}"
+
+          for client_name, expected_addr in [
+              ("windows-agent-wg.conf.template", "10.66.0.10/32"),
+              ("android-client-wg.conf.template", "10.66.0.20/32"),
+          ]:
+              txt = (pathlib.Path("infrastructure/wireguard") / client_name).read_text()
+              assert f"Address = {expected_addr}" in txt, f"{client_name}: wrong address"
+              assert "AllowedIPs = 10.66.0.1/32" in txt, f"{client_name}: missing least-privilege AllowedIPs"
+              assert "PersistentKeepalive = 25" in txt, f"{client_name}: missing PersistentKeepalive = 25"
+
+          for p in pathlib.Path("infrastructure").rglob("*"):
+              if p.is_file():
+                  content = p.read_text(errors="ignore")
+                  assert "BEGIN PRIVATE KEY" not in content, f"Real private key marker in {p}"
+                  assert "BEGIN OPENSSH PRIVATE KEY" not in content, f"SSH private key marker in {p}"
+
+          print(f"PASS: WireGuard templates validated (server peers={peer_ips}), zero real private keys.")
+          PY

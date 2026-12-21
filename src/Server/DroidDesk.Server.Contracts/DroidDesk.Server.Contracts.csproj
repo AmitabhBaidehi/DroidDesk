@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Server-side domain interfaces, security abstractions, and repository contracts.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared\DroidDesk.Contracts\DroidDesk.Contracts.csproj" />
+    <ProjectReference Include="..\..\Shared\DroidDesk.Protocol\DroidDesk.Protocol.csproj" />
+  </ItemGroup>
+</Project>

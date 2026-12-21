@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://droiddesk.local/schemas/v1/device-registration.schema.json",
+  "title": "RegisterDeviceRequest",
+  "type": "object",
+  "required": ["deviceName", "role", "publicKeyBase64"],
+  "properties": {
+    "deviceName": { "type": "string", "minLength": 3, "maxLength": 128 },
+    "role": { "type": "string", "enum": ["WindowsAgent", "AndroidClient", "HomeGateway"] },
+    "publicKeyBase64": { "type": "string", "minLength": 32, "maxLength": 4096 },
+    "platformInfo": { "type": ["string", "null"], "maxLength": 128 }
+  },
+  "additionalProperties": false
+}

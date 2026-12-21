@@ -1,0 +1,14 @@
+# DroidDesk Android Client — WireGuard Peer Template
+# Generate a UNIQUE keypair on the Android device; NEVER reuse or commit private keys.
+# Note: Having this config does NOT mean the tunnel is active — verify in the WireGuard app.
+
+[Interface]
+PrivateKey = <ANDROID_CLIENT_LOCAL_PRIVATE_KEY>
+Address = 10.66.0.20/32
+
+[Peer]
+PublicKey = <VPS_WIREGUARD_PUBLIC_KEY>
+Endpoint = <VPS_PUBLIC_DOMAIN_OR_IP>:51820
+# Least-privilege: route only the VPS WireGuard hub through this tunnel by default.
+AllowedIPs = 10.66.0.1/32
+PersistentKeepalive = 25

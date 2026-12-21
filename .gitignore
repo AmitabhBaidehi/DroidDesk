@@ -1,0 +1,69 @@
+# .NET / Visual Studio / Rider
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+.idea/
+TestResults/
+coverage/
+*.trx
+*.coverage
+
+# Android / Gradle / Kotlin
+.gradle/
+**/build/
+local.properties
+*.iml
+.cxx/
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Secrets & Local Environment
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.pem
+*.key
+*.crt
+*.cer
+*.der
+*.jks
+*.keystore
+secrets/
+appsettings.Development.json
+appsettings.Local.json
+appsettings.*.local.json
+
+# Databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+
+# Generated E2E Artifacts, Dumps & Temp Files
+artifacts/
+build/
+*.dmp
+*.tmp
+*.bak
+*.bak.*
+*.pid
+*.sock
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
+logs/

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://droiddesk.local/schemas/v1/command-execute.schema.json",
+  "title": "ExecuteCommandRequest",
+  "type": "object",
+  "required": ["sessionId", "commandKey"],
+  "properties": {
+    "sessionId": { "type": "string", "format": "uuid" },
+    "commandKey": { "type": "string", "minLength": 2, "maxLength": 128 },
+    "parameters": {
+      "type": ["object", "null"],
+      "additionalProperties": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

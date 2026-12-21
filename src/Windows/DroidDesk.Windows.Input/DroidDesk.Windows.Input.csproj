@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Mouse and keyboard input injection interface and Phase 0 stub.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DroidDesk.Windows.Contracts\DroidDesk.Windows.Contracts.csproj" />
+  </ItemGroup>
+</Project>

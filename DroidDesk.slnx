@@ -1,0 +1,30 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/DroidDesk.Contracts/DroidDesk.Contracts.csproj" />
+    <Project Path="src/Shared/DroidDesk.Protocol/DroidDesk.Protocol.csproj" />
+  </Folder>
+  <Folder Name="/src/Server/">
+    <Project Path="src/Server/DroidDesk.Server.Api/DroidDesk.Server.Api.csproj" />
+    <Project Path="src/Server/DroidDesk.Server.Contracts/DroidDesk.Server.Contracts.csproj" />
+    <Project Path="src/Server/DroidDesk.Server.Signaling/DroidDesk.Server.Signaling.csproj" />
+  </Folder>
+  <Folder Name="/src/Windows/">
+    <Project Path="src/Windows/DroidDesk.Windows.Commands/DroidDesk.Windows.Commands.csproj" />
+    <Project Path="src/Windows/DroidDesk.Windows.Companion/DroidDesk.Windows.Companion.csproj" />
+    <Project Path="src/Windows/DroidDesk.Windows.Contracts/DroidDesk.Windows.Contracts.csproj" />
+    <Project Path="src/Windows/DroidDesk.Windows.Core/DroidDesk.Windows.Core.csproj" />
+    <Project Path="src/Windows/DroidDesk.Windows.Files/DroidDesk.Windows.Files.csproj" />
+    <Project Path="src/Windows/DroidDesk.Windows.Input/DroidDesk.Windows.Input.csproj" />
+    <Project Path="src/Windows/DroidDesk.Windows.Monitoring/DroidDesk.Windows.Monitoring.csproj" />
+    <Project Path="src/Windows/DroidDesk.Windows.ScreenCapture/DroidDesk.Windows.ScreenCapture.csproj" />
+    <Project Path="src/Windows/DroidDesk.Windows.Service/DroidDesk.Windows.Service.csproj" />
+    <Project Path="src/Windows/DroidDesk.Windows.SessionAgent/DroidDesk.Windows.SessionAgent.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Integration/DroidDesk.Integration.Tests/DroidDesk.Integration.Tests.csproj" />
+    <Project Path="tests/Security/DroidDesk.Security.Tests/DroidDesk.Security.Tests.csproj" />
+    <Project Path="tests/Server/DroidDesk.Server.Tests/DroidDesk.Server.Tests.csproj" />
+    <Project Path="tests/Windows/DroidDesk.Windows.Tests/DroidDesk.Windows.Tests.csproj" />
+  </Folder>
+</Solution>

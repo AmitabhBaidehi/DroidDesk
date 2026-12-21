@@ -1,0 +1,41 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Vibrant Aurora Light Theme -->
+    <Color x:Key="AuroraPrimaryColor">#2563EB</Color>
+    <Color x:Key="AuroraVioletColor">#7C3AED</Color>
+    <Color x:Key="AuroraCyanColor">#06B6D4</Color>
+    <Color x:Key="AuroraSuccessColor">#10B981</Color>
+    <Color x:Key="AuroraWarningColor">#F59E0B</Color>
+    <Color x:Key="AuroraErrorColor">#EF4444</Color>
+
+    <SolidColorBrush x:Key="AuroraBackgroundBrush" Color="#F3F5FC"/>
+    <SolidColorBrush x:Key="AuroraSurface1Brush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="AuroraSurface2Brush" Color="#EEF2FF"/>
+    <SolidColorBrush x:Key="AuroraOutlineBrush" Color="#E2E8F0"/>
+    <SolidColorBrush x:Key="AuroraTextPrimaryBrush" Color="#0F172A"/>
+    <SolidColorBrush x:Key="AuroraTextSecondaryBrush" Color="#475569"/>
+    <SolidColorBrush x:Key="AuroraPrimaryBrush" Color="#2563EB"/>
+
+    <LinearGradientBrush x:Key="AuroraHeroBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#2563EB" Offset="0.0"/>
+        <GradientStop Color="#7C3AED" Offset="0.55"/>
+        <GradientStop Color="#06B6D4" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <Style x:Key="AuroraCardStyle" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource AuroraSurface1Brush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource AuroraOutlineBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Padding" Value="16"/>
+    </Style>
+
+    <Style x:Key="AuroraPrimaryButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource AuroraPrimaryBrush}"/>
+        <Setter Property="Foreground" Value="#FFFFFF"/>
+        <Setter Property="Padding" Value="16,10"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+</ResourceDictionary>

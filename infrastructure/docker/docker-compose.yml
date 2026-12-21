@@ -1,0 +1,60 @@
+services:
+  droiddesk-api:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.server
+    restart: unless-stopped
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ConnectionStrings__ControlPlaneDb=Data Source=/data/droiddesk.db
+      - FileManagement__Mode=Relay
+      - WebRtc__StunUrl=stun:${DROIDDESK_DOMAIN:?set DROIDDESK_DOMAIN}:3478
+      - WebRtc__TurnUrl=turn:${DROIDDESK_DOMAIN:?set DROIDDESK_DOMAIN}:3478
+      - WebRtc__TurnUsername=${TURN_USERNAME:?set TURN_USERNAME}
+      - WebRtc__TurnCredential=${TURN_CREDENTIAL:?set TURN_CREDENTIAL}
+    volumes:
+      - droiddesk_data:/data
+    expose:
+      - "8080"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/api/v1/health/live"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "443:443"
+      - "80:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      droiddesk-api:
+        condition: service_healthy
+
+  coturn:
+    image: coturn/coturn:latest
+    restart: unless-stopped
+    network_mode: host
+    command:
+      - "-n"
+      - "--log-file=stdout"
+      - "--realm=${DROIDDESK_DOMAIN:?set DROIDDESK_DOMAIN}"
+      - "--user=${TURN_USERNAME:?set TURN_USERNAME}:${TURN_CREDENTIAL:?set TURN_CREDENTIAL}"
+      - "--lt-cred-mech"
+      - "--listening-port=3478"
+      - "--min-port=49152"
+      - "--max-port=49252"
+      - "--no-cli"
+      - "--no-multicast-peers"
+      - "--no-loopback-peers"
+
+volumes:
+  droiddesk_data:
+  caddy_data:
+  caddy_config:

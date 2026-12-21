@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Windows-specific capability interfaces isolating OS APIs from core logic.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared\DroidDesk.Contracts\DroidDesk.Contracts.csproj" />
+    <ProjectReference Include="..\..\Shared\DroidDesk.Protocol\DroidDesk.Protocol.csproj" />
+  </ItemGroup>
+</Project>

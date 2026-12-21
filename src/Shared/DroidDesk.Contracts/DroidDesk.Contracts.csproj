@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Versioned cross-component API contracts and DTOs for DroidDesk.</Description>
+  </PropertyGroup>
+</Project>

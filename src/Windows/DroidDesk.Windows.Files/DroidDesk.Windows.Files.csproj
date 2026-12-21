@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Sandboxed file browsing and transfer module with path traversal protection.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DroidDesk.Windows.Contracts\DroidDesk.Windows.Contracts.csproj" />
+  </ItemGroup>
+</Project>

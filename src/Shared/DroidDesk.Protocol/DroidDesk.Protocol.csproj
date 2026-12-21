@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Control-plane protocol envelopes, correlation/request IDs, and JSON serialization conventions.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DroidDesk.Contracts\DroidDesk.Contracts.csproj" />
+  </ItemGroup>
+</Project>

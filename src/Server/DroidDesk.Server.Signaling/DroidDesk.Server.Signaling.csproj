@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>ASP.NET Core SignalR control-plane signaling hub and connection abstractions.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DroidDesk.Server.Contracts\DroidDesk.Server.Contracts.csproj" />
+    <ProjectReference Include="..\..\Shared\DroidDesk.Contracts\DroidDesk.Contracts.csproj" />
+    <ProjectReference Include="..\..\Shared\DroidDesk.Protocol\DroidDesk.Protocol.csproj" />
+  </ItemGroup>
+</Project>

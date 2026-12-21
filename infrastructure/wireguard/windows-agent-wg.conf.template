@@ -1,0 +1,14 @@
+# DroidDesk Windows SessionAgent — WireGuard Peer Template
+# Generate a UNIQUE keypair on the Windows PC; NEVER reuse or commit private keys.
+# Store private keys securely (Windows WireGuard service / DPAPI-protected location).
+
+[Interface]
+PrivateKey = <WINDOWS_AGENT_LOCAL_PRIVATE_KEY>
+Address = 10.66.0.10/32
+
+[Peer]
+PublicKey = <VPS_WIREGUARD_PUBLIC_KEY>
+Endpoint = <VPS_PUBLIC_DOMAIN_OR_IP>:51820
+# Least-privilege: route only the VPS WireGuard hub through this tunnel by default.
+AllowedIPs = 10.66.0.1/32
+PersistentKeepalive = 25

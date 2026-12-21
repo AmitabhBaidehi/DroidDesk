@@ -1,0 +1,22 @@
+# WireGuard Hub Configuration Template (VPS)
+# Replace placeholders with generated keys; NEVER commit real private keys.
+
+[Interface]
+Address = 10.66.0.1/24
+ListenPort = 51820
+PrivateKey = <VPS_WIREGUARD_PRIVATE_KEY>
+
+# Windows Agent Peer
+[Peer]
+PublicKey = <WINDOWS_AGENT_WG_PUBLIC_KEY>
+AllowedIPs = 10.66.0.10/32
+
+# Android Client Peer
+[Peer]
+PublicKey = <ANDROID_CLIENT_WG_PUBLIC_KEY>
+AllowedIPs = 10.66.0.20/32
+
+# Home Wake-on-LAN Gateway Peer
+[Peer]
+PublicKey = <HOME_GATEWAY_WG_PUBLIC_KEY>
+AllowedIPs = 10.66.0.30/32

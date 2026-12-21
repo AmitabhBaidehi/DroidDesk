@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Allowlisted, policy-enforced command execution module (no unrestricted PowerShell).</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DroidDesk.Windows.Contracts\DroidDesk.Windows.Contracts.csproj" />
+  </ItemGroup>
+</Project>

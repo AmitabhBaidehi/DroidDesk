@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <Description>Self-hosted ASP.NET Core Web API for DroidDesk control plane.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DroidDesk.Server.Contracts\DroidDesk.Server.Contracts.csproj" />
+    <ProjectReference Include="..\DroidDesk.Server.Signaling\DroidDesk.Server.Signaling.csproj" />
+    <ProjectReference Include="..\..\Shared\DroidDesk.Contracts\DroidDesk.Contracts.csproj" />
+    <ProjectReference Include="..\..\Shared\DroidDesk.Protocol\DroidDesk.Protocol.csproj" />
+    <ProjectReference Include="..\..\Windows\DroidDesk.Windows.Commands\DroidDesk.Windows.Commands.csproj" />
+    <ProjectReference Include="..\..\Windows\DroidDesk.Windows.Contracts\DroidDesk.Windows.Contracts.csproj" />
+    <ProjectReference Include="..\..\Windows\DroidDesk.Windows.Files\DroidDesk.Windows.Files.csproj" />
+  </ItemGroup>
+</Project>

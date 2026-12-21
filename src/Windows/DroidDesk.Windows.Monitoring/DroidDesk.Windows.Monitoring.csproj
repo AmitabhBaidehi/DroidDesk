@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>System resource (CPU, RAM, disk) and process monitoring module.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DroidDesk.Windows.Contracts\DroidDesk.Windows.Contracts.csproj" />
+  </ItemGroup>
+</Project>
