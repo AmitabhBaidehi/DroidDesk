@@ -71,30 +71,40 @@ jobs:
       - name: Assert Docker Compose security & topology invariants
         run: |
           set -euo pipefail
-          docker compose -f infrastructure/docker/docker-compose.yml config --format json | python3 - <<'PY'
+          tmp_json="$(mktemp)"
+          trap 'rm -f "$tmp_json"' EXIT
+          docker compose -f infrastructure/docker/docker-compose.yml config --format json > "$tmp_json"
+          python3 - "$tmp_json" <<'PY'
           import json, sys
-          cfg = json.load(sys.stdin)
+
+          with open(sys.argv[1], encoding="utf-8") as f:
+              cfg = json.load(f)
+
           services = cfg.get("services", {})
           assert set(services.keys()) == {"droiddesk-api", "caddy", "coturn"}, f"Unexpected services: {services.keys()}"
+          print("PASS: Exact expected services present (droiddesk-api, caddy, coturn).")
 
           api = services["droiddesk-api"]
           assert api.get("healthcheck"), "droiddesk-api missing healthcheck"
           assert not api.get("ports"), "droiddesk-api must NOT publish public host ports"
           assert api.get("environment", {}).get("FileManagement__Mode") == "Relay", "Must enforce Relay mode"
+          print("PASS: droiddesk-api healthcheck, private exposure, and Relay mode verified.")
 
           caddy = services["caddy"]
           dep = caddy.get("depends_on", {}).get("droiddesk-api", {})
           assert dep.get("condition") == "service_healthy", "caddy must wait for service_healthy"
           pub_ports = {int(p["published"]) for p in caddy.get("ports", [])}
           assert pub_ports == {80, 443}, f"Unexpected Caddy published ports: {pub_ports}"
+          print("PASS: Caddy service_healthy dependency and published ports (80, 443) verified.")
 
           coturn_cmd = " ".join(services["coturn"].get("command", []))
           for flag in ("--no-cli", "--no-multicast-peers", "--no-loopback-peers", "--min-port=49152", "--max-port=49252"):
               assert flag in coturn_cmd, f"Coturn missing {flag}"
+          print("PASS: Coturn security flags and UDP relay range (49152-49252) verified.")
 
           volumes = set(cfg.get("volumes", {}).keys())
           assert {"droiddesk_data", "caddy_data", "caddy_config"}.issubset(volumes), f"Missing volumes: {volumes}"
-          print("PASS: Compose services, healthcheck, dependencies, volumes, and Coturn hardening verified.")
+          print("PASS: Required persistent volumes (droiddesk_data, caddy_data, caddy_config) verified.")
           PY
 
       - name: Validate Caddyfile natively

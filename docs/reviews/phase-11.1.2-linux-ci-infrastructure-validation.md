@@ -53,3 +53,12 @@ git push -u origin main
 ```
 
 Once pushed, GitHub Actions will automatically execute **`Infrastructure Validation (Ubuntu 24.04)`** on every PR/push touching `infrastructure/**` or manually via the **Actions → Run workflow** button.
+
+---
+
+## 5. Phase 11.1.2.3: Fix Compose JSON Validation (Run #1 Failure)
+
+- **Original Failure (Run #1):** `Assert Docker Compose security & topology invariants` failed with `json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)`.
+- **Root Cause:** `docker compose ... | python3 - <<'PY'` redirected stdin twice — the heredoc script overwrote the piped JSON stdin, leaving `sys.stdin` empty for `json.load`.
+- **Fix Applied:** Write Compose JSON output to a `mktemp` file cleaned up via `trap 'rm -f "$tmp_json"' EXIT`, pass `"$tmp_json"` as `sys.argv[1]` to `python3 - "$tmp_json" <<'PY'`, and print explicit `PASS:` messages for each invariant group.
+- **Note on `actions/checkout@v4`:** Retained as `v4` rather than guessing an unverified major version bump; non-blocking Node.js 20 deprecation warning only.
